@@ -15,7 +15,7 @@ export const site = {
 };
 
 export const mission = [
-  'The Hamilton College Investment Club is a student-led organization built to educate and empower students interested in markets and investing. Our analysts research companies, write about the forces moving markets, and pitch stocks for the club’s portfolio. We hope you’ll join us.',
+  'The Hamilton College Investment Club (HIC) is a student-led organization built to educate and empower students interested in understanding financial markets and investing. HIC places a strong emphasis on active learning and mentorship. Analysts learn to value companies, write research reports, and pitch stocks for the club’s portfolio.',
 ];
 
 /** The first sentence of the mission. */
