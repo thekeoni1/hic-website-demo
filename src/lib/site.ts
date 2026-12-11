@@ -9,7 +9,7 @@ export const site = {
   // The group in src/content/authors/ that is listed first, in larger cards, on the About page.
   board: 'Executive Board',
   // The group listed second, in medium cards that carry each person's `section` under the name.
-  leaders: 'Section Leaders',
+  leaders: 'Sector Leaders',
   // The one switch for post cover images. While false, post pages open without an image and no cover file
   // is built. Set to true to bring the covers back on post pages. The Articles lists never show covers.
   showCovers: false,

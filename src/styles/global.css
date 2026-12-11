@@ -1063,7 +1063,7 @@ a.label:hover,
   gap: 2.5rem clamp(1.25rem, 3vw, 2.25rem);
 }
 
-/* Section Leaders: medium cards, two across on a phone, three on a tablet and six on a desktop */
+/* Sector Leaders: medium cards, two across on a phone, three on a tablet and six on a desktop */
 .people--leaders {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2.25rem clamp(1.25rem, 2.6vw, 2rem);
@@ -1151,7 +1151,7 @@ a.label:hover,
   line-height: 1.12;
 }
 
-/* The section a Section Leader leads, under the name. */
+/* The sector a Sector Leader leads, under the name. */
 .person__section {
   display: block;
   margin-top: 0.3rem;

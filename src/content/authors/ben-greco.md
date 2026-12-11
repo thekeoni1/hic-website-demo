@@ -1,6 +1,6 @@
 ---
 name: Ben Greco
-group: Section Leaders
+group: Sector Leaders
 section: Consumer and Communications
 position: Consumer and Communications Sector Lead
 order: 2

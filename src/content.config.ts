@@ -31,10 +31,10 @@ const authors = defineCollection({
     name: z.string(),
     // Site path of a portrait under public/. Until one is set the person's frame is left empty on purpose.
     photo: z.string().optional(),
-    // About page: "Executive Board" is listed first in larger cards, "Section Leaders" second in medium cards;
+    // About page: "Executive Board" is listed first in larger cards, "Sector Leaders" second in medium cards;
     // every other group follows as a grid of small cards.
     group: z.string().default('Analysts'),
-    // The section a Section Leader leads, e.g. "Technology". Shown as a line under the name on their About card.
+    // The sector a Sector Leader leads, e.g. "Technology". Shown as a line under the name on their About card.
     section: z.string().optional(),
     // false keeps the person off the About page. Their profile page, articles and bylines are unaffected.
     listed: z.boolean().default(true),

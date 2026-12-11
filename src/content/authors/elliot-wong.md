@@ -1,6 +1,6 @@
 ---
 name: Elliot Wong
-group: Section Leaders
+group: Sector Leaders
 section: Macro
 position: Macro Co-Lead
 linkedin: https://www.linkedin.com/in/elliotkw30/

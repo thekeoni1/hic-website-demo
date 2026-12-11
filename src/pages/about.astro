@@ -7,7 +7,7 @@ import { authorUrl, getPeople } from '../lib/posts';
 import { url } from '../lib/url';
 
 // Everyone in src/content/authors/ appears here as a portrait card that links to their profile, except people
-// with `listed: false`. The Executive Board comes first, in larger cards; the Section Leaders second, in medium
+// with `listed: false`. The Executive Board comes first, in larger cards; the Sector Leaders second, in medium
 // cards with their section under the name; the other groups follow as grids of small cards.
 const people = (await getPeople()).filter((person) => person.data.listed);
 const board = people.filter((person) => person.data.group === site.board);
