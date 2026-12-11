@@ -700,9 +700,11 @@ a.label:hover,
   }
 }
 
-/* Articles index. The lead: the newest feature article set large under a short gold rule. Under it, the
-   latest weekly and monthly briefs side by side in a ruled panel (stacked on a phone), each given the same
-   weight. Then the archive: dated rows under year headings. */
+/* Articles index. The lead: the newest feature article set large under a short gold rule. Beside it on a
+   wide screen, a column with the latest weekly brief above the latest monthly brief, each under its own gold
+   rule and set a little tighter so both sit on the first screen. On narrower screens the panel moves under
+   the lead, the two briefs side by side and then, on a phone, stacked. The Briefs view has no lead, so its
+   panel spans the page with the briefs side by side. Then the archive: dated rows under year headings. */
 
 .lead-area {
   display: grid;
@@ -718,6 +720,41 @@ a.label:hover,
   .brief-panel {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(2rem, 5vw, 4.5rem);
+  }
+}
+
+@media (min-width: 56rem) {
+  .lead-area--split {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .lead-area--split .brief-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+  }
+
+  .lead-area--split .brief-slot {
+    padding-top: 1.15rem;
+  }
+
+  .lead-area--split .brief-slot__title {
+    margin-top: 0.55rem;
+    font-size: 1.625rem;
+  }
+
+  .lead-area--split .brief-slot__month {
+    margin-top: 0.35rem;
+    font-size: 1.1875rem;
+  }
+
+  .lead-area--split .brief-slot__authors {
+    margin-top: 0.6rem;
+  }
+
+  .lead-area--split .brief-slot__more {
+    margin-top: 0.75rem;
   }
 }
 

@@ -1,7 +1,7 @@
 ---
-// The Articles index: the newest feature article shown large, then the latest weekly brief and the latest
-// monthly brief side by side in a ruled panel, then every other post as dated rows. Everything is on one page.
-// The Feature articles view has the lead and rows only; the Briefs view has the panel and rows only.
+// The Articles index: the newest feature article shown large, with the latest weekly brief and the latest
+// monthly brief stacked in a ruled panel beside it, then every other post as dated rows. One page.
+// The Feature articles view has the lead and rows only; the Briefs view has the panel (side by side) and rows.
 import Base from '../layouts/Base.astro';
 import Band from './Band.astro';
 import PostRows from './PostRows.astro';
@@ -56,7 +56,7 @@ const slots = await Promise.all(panel.map(async (post) => ({ post, authors: awai
     {!lead && slots.length === 0 && <p class="archive-empty">No posts here yet.</p>}
     {
       (lead || slots.length > 0) && (
-        <div class="lead-area">
+        <div class:list={['lead-area', { 'lead-area--split': lead && slots.length > 0 }]}>
           {lead && (
             <article class="lead">
               <p class="label label--gold">Latest feature article</p>

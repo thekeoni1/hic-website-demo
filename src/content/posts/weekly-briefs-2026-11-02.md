@@ -115,10 +115,10 @@ Focusing on policy developments this past week, trade negotiations between the U
 
 ### Commodities & Policy – Olivia Viersma
 
-- [Reuters](<https://www.reuters.com/business/energy/oil-rises-supply-concerns-houthis-attack-saudi-arabia-2026-10-30/?utm_source=chatgpt.com>), Oct 30, 2026
-- [Reuters](<https://www.reuters.com/commentary/reuters-open-interest/energy-watch-waiting-game-2026-10-29/?utm_source=chatgpt.com>), Oct 29, 2026
-- [The Wall Street Journal](<https://www.wsj.com/finance/commodities-futures/gold-falls-as-traders-mull-fed-decision-d2dbef6c?utm>)
-- [MarketScreener](<https://ca.marketscreener.com/news/canadian-stocks-muted-as-energy-losses-offset-gains-in-mining-tech-ce785cdddc8cf72d?utm>)
-- Reuters via Yahoo Finance, “[Canada PM Carney said he had a good conversation with Trump on trade](<https://ca.finance.yahoo.com/news/canada-pm-carney-said-had-184426044.html?utm>)”, Nov 1, 2026
-- Reuters via Kitco, “[Trump ends tariffs on some Canadian products, aiming to help Senator Collins](<https://www.kitco.com/news/off-the-wire/2026-10-23/trump-ends-tariffs-some-canadian-products-aiming-help-senator-collins?utm>)”, Oct 23, 2026
-- Reuters via Yahoo Finance, “[Canada's budget deficit over first five months of 2026/27 almost halves to C$5.36 billion](<https://finance.yahoo.com/economy/policy/articles/canadas-budget-deficit-over-first-151207533.html?utm>)”, Oct 30, 2026
+- [Reuters](<https://www.reuters.com/business/energy/oil-rises-supply-concerns-houthis-attack-saudi-arabia-2026-10-30/>), Oct 30, 2026
+- [Reuters](<https://www.reuters.com/commentary/reuters-open-interest/energy-watch-waiting-game-2026-10-29/>), Oct 29, 2026
+- [The Wall Street Journal](<https://www.wsj.com/finance/commodities-futures/gold-falls-as-traders-mull-fed-decision-d2dbef6c>)
+- [MarketScreener](<https://ca.marketscreener.com/news/canadian-stocks-muted-as-energy-losses-offset-gains-in-mining-tech-ce785cdddc8cf72d>)
+- Reuters via Yahoo Finance, “[Canada PM Carney said he had a good conversation with Trump on trade](<https://ca.finance.yahoo.com/news/canada-pm-carney-said-had-184426044.html>)”, Nov 1, 2026
+- Reuters via Kitco, “[Trump ends tariffs on some Canadian products, aiming to help Senator Collins](<https://www.kitco.com/news/off-the-wire/2026-10-23/trump-ends-tariffs-some-canadian-products-aiming-help-senator-collins>)”, Oct 23, 2026
+- Reuters via Yahoo Finance, “[Canada's budget deficit over first five months of 2026/27 almost halves to C$5.36 billion](<https://finance.yahoo.com/economy/policy/articles/canadas-budget-deficit-over-first-151207533.html>)”, Oct 30, 2026
