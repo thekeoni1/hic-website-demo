@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Band from '../../components/Band.astro';
-import { url } from '../../lib/url';
 import { getPosts, postAuthors, postCover, postKicker, postFullTitle, authorUrl, formatDate, isoDate, type Post } from '../../lib/posts';
 
 export async function getStaticPaths() {
@@ -15,7 +14,7 @@ interface Props {
   post: Post;
 }
 const { post } = Astro.props;
-const { title, subtitle, date, tags, pdf, disclaimer } = post.data;
+const { title, subtitle, date, tags, disclaimer } = post.data;
 const cover = postCover(post);
 const authors = await postAuthors(post);
 const { Content } = await render(post);
@@ -39,13 +38,6 @@ const { Content } = await render(post);
             ))}
           </span>
           <time datetime={isoDate(date)}>{formatDate(date)}</time>
-          {
-            pdf && (
-              <a href={url(pdf)} download>
-                Download PDF
-              </a>
-            )
-          }
         </p>
       </div>
       {

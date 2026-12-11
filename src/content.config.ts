@@ -18,8 +18,6 @@ const posts = defineCollection({
       // Path of a cover image relative to the post file, e.g. ./covers/my-post.jpg. Resized at build time.
       // With covers switched off in src/lib/site.ts it is kept as plain text, so no image is built or shipped.
       cover: site.showCovers ? image().optional() : z.string().optional(),
-      // Site path of a PDF under public/, offered as a download on the post page.
-      pdf: z.string().optional(),
       disclaimer: z.string().optional(),
     }),
 });

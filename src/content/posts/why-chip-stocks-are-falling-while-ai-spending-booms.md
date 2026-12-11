@@ -4,7 +4,6 @@ type: feature-article
 author: doug-cohen
 date: 2026-11-08
 tags: ["Semiconductors", "Artificial intelligence"]
-pdf: /media/why-chip-stocks-are-falling-while-ai-spending-booms/why-chip-stocks-are-falling-while-ai-spending-booms.pdf
 disclaimer: "This article is for educational purposes only and is not investment advice. Views are the author's own and do not represent the Hamilton Investment Club."
 ---
 

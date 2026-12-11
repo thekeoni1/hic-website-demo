@@ -4,7 +4,6 @@ type: monthly-brief
 author: elliot-wong
 date: 2026-11-02
 tags: ["Markets", "Economy", "Outlook"]
-pdf: /media/monthly-review-and-outlook-2026-11/11-2026-review-and-outlook.pdf
 disclaimer: "Prepared for educational purposes.  Not investment advice."
 ---
 

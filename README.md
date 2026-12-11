@@ -24,7 +24,7 @@ With no settings the site is built for the root of a server. Three environment v
 | Variable | Meaning |
 | --- | --- |
 | `HIC_SITE` | The site's origin, e.g. `https://<user>.github.io`. Used for absolute canonical addresses. |
-| `HIC_BASE` | The path the site is served under, e.g. `/<repo>`. Every internal link, image, font, script and PDF gets it. |
+| `HIC_BASE` | The path the site is served under, e.g. `/<repo>`. Every internal link, image, font and script gets it. |
 | `HIC_HIDDEN` | `1` adds `<meta name="robots" content="noindex, nofollow">` to every page and writes a `robots.txt` that disallows everything. |
 
 ## GitHub Pages
