@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Band from '../components/Band.astro';
 import Portrait from '../components/Portrait.astro';
-import { site, mission, approach } from '../lib/site';
+import { site, mission } from '../lib/site';
 import { authorUrl, getPeople } from '../lib/posts';
 import { url } from '../lib/url';
 
@@ -44,12 +44,6 @@ const otherGroups = [...new Set(people.map((person) => person.data.group))]
       <h2 id="mission-heading" class="heading">Our Mission</h2>
       <div class="about__text">
         {mission.map((paragraph) => <p>{paragraph}</p>)}
-      </div>
-    </section>
-    <section class="about__section" aria-labelledby="approach-heading">
-      <h2 id="approach-heading" class="heading">Our Approach</h2>
-      <div class="about__text">
-        <p>{approach}</p>
       </div>
     </section>
     {

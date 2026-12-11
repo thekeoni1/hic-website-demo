@@ -1,4 +1,4 @@
-// Site-wide facts. Contact details, mission and approach are the ones on the club's previous site, word for word.
+// Site-wide facts. Contact details are the ones on the club's previous site, word for word; the mission was rewritten for this site.
 export const site = {
   name: 'Hamilton Investment Club',
   place: 'Clinton, New York',
@@ -15,15 +15,11 @@ export const site = {
 };
 
 export const mission = [
-  'At the Hamilton College Investment Club, our mission is to educate and empower students to engage with today’s financial markets while building the foundation for long-term financial success. This year, our main initiative is to publish weekly blog posts featuring concise, insightful articles on emerging and relevant market sectors, alongside perspectives from Hamilton’s extensive alumni network.',
-  'We’re a rapidly growing community dedicated to sharing our research and insights with the broader student body. Beyond market education, we aim to give members tangible work they can proudly discuss in interviews and professional settings. We’re excited for a promising academic year ahead—and we hope you’ll join us as we learn and grow together.',
+  'The Hamilton College Investment Club is a student-led organization built to educate and empower students interested in markets and investing. Our analysts research companies, write about the forces moving markets, and pitch stocks for the club’s portfolio. We hope you’ll join us.',
 ];
 
-/** The first sentence of the mission, shown on the home page. */
+/** The first sentence of the mission. */
 export const missionLead = mission[0].slice(0, mission[0].indexOf('. ') + 1);
-
-export const approach =
-  'Our approach is to create a weekly blog that keeps our followers informed and with the latest updates across various markets. Each post will provide valuable insights, trends, and analyses, ensuring that our readers stay ahead of the curve. By consistently delivering relevant content, we aim to foster informed individuals who can navigate the ever-changing landscape of different markets. Stay tuned for our updates!';
 
 // The mailing list, as described on the home page and on /subscribe/. The copy promises no schedule.
 export const letter = {
