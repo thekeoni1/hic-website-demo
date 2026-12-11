@@ -23,7 +23,7 @@ export const missionLead = mission[0].slice(0, mission[0].indexOf('. ') + 1);
 
 // The team that writes the weekly briefs. Its name stands in the post header in place of the five writers,
 // whose names are on their sections; the short form is used in the archive rows.
-export const briefTeam = { name: 'Macro, Rates & Cross-Asset Team', short: 'Macro team' };
+export const briefTeam = { name: 'Macro, Rates & Cross-Asset Team', short: 'Macro Team' };
 
 // The mailing list, as described on the home page and on /subscribe/. The copy promises no schedule.
 export const letter = {

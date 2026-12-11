@@ -7,7 +7,7 @@ import Band from './Band.astro';
 import PostRows from './PostRows.astro';
 import { url } from '../lib/url';
 import { briefTeam } from '../lib/site';
-import { getPosts, postAuthors, postUrl, authorUrl, formatDate, formatMonth, formatWeek, isoDate, isBrief, typeLabels, type Post, type View } from '../lib/posts';
+import { getPosts, postAuthors, postUrl, authorUrl, formatDate, formatMonth, isoDate, isBrief, typeLabels, type Post, type View } from '../lib/posts';
 
 interface Props {
   /** Show one view only. Omit for all posts. */
@@ -82,16 +82,18 @@ const slots = await Promise.all(panel.map(async (post) => ({ post, authors: awai
             <div class="brief-panel">
               {slots.map(({ post, authors }) => {
                 const weekly = post.data.type === 'weekly-brief';
-                const period = weekly ? `Week of ${formatWeek(post.data.date)}` : formatMonth(post.data.date);
                 return (
                   <article class="brief-slot">
                     <p class="label label--gold">{typeLabels[post.data.type]}</p>
                     <h2 class="brief-slot__title">
                       <a href={postUrl(post)}>{post.data.title}</a>
                     </h2>
-                    <p class="brief-slot__month">
-                      <time datetime={isoDate(post.data.date)}>{period}</time>
-                    </p>
+                    {/* A weekly brief's title carries its date; a monthly brief's title needs the month under it. */}
+                    {!weekly && (
+                      <p class="brief-slot__month">
+                        <time datetime={isoDate(post.data.date)}>{formatMonth(post.data.date)}</time>
+                      </p>
+                    )}
                     <p class="label brief-slot__authors">
                       {weekly
                         ? briefTeam.name
@@ -106,7 +108,7 @@ const slots = await Promise.all(panel.map(async (post) => ({ post, authors: awai
                       <a
                         class="text-link"
                         href={postUrl(post)}
-                        aria-label={`Read the ${weekly ? `weekly brief for the week of ${formatWeek(post.data.date)}` : `${formatMonth(post.data.date)} monthly brief`}`}
+                        aria-label={`Read the ${weekly ? `weekly briefs for ${formatDate(post.data.date)}` : `${formatMonth(post.data.date)} monthly brief`}`}
                       >
                         Read the brief
                       </a>

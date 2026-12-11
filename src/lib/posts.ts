@@ -52,20 +52,17 @@ export const formatMonth = (date: Date) =>
 export const formatShortDate = (date: Date) =>
   date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 export const isoDate = (date: Date) => date.toISOString().slice(0, 10);
-/** The Monday a weekly brief is labelled with, e.g. "Dec 7, 2026". */
-export const formatWeek = (date: Date) =>
-  date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 
-/** What a brief is "of": the month for a monthly brief, "week of …" for a weekly one. */
-const briefPeriod = (post: Post) =>
-  post.data.type === 'weekly-brief' ? `week of ${formatWeek(post.data.date)}` : formatMonth(post.data.date);
+// Monthly briefs share one title, so their kicker and full title carry the month.
+// A weekly brief's title already carries its date, and a feature article needs none.
 
-/** The label shown above a post's title. Briefs share one title per kind, so theirs carries the period. */
+/** The label shown above a post's title. */
 export const postKicker = (post: Post) =>
-  isBrief(post) ? `${typeLabels[post.data.type]}, ${briefPeriod(post)}` : typeLabels[post.data.type];
+  post.data.type === 'monthly-brief' ? `${typeLabels[post.data.type]}, ${formatMonth(post.data.date)}` : typeLabels[post.data.type];
 
 /** The title for browser tabs and anywhere the kicker is not shown beside it. */
-export const postFullTitle = (post: Post) => (isBrief(post) ? `${post.data.title}, ${briefPeriod(post)}` : post.data.title);
+export const postFullTitle = (post: Post) =>
+  post.data.type === 'monthly-brief' ? `${post.data.title}, ${formatMonth(post.data.date)}` : post.data.title;
 
 const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 

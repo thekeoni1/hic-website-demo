@@ -1,5 +1,5 @@
 ---
-title: "Weekly Briefs"
+title: "Weekly Briefs: November 2, 2026"
 type: weekly-brief
 author: [doug-cohen, daniel-zamudio, delyne-tapa, jack-graziani, olivia-viersma]
 date: 2026-11-02

@@ -29,7 +29,7 @@ const items = await Promise.all(posts.map(async (post) => ({ post, authors: awai
               {post.data.subtitle && <p class="email__subtitle">{post.data.subtitle}</p>}
               <p class="email__byline">
                 {post.data.type === 'weekly-brief'
-                  ? `${briefTeam.name}, ${formatDate(post.data.date)}`
+                  ? briefTeam.name
                   : `By ${authors.map((author) => author.data.name).join(' and ')}, ${formatDate(post.data.date)}`}
               </p>
               <p class="email__excerpt" set:html={firstParagraph(post)} />
