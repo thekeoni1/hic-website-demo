@@ -1,0 +1,80 @@
+---
+import '@fontsource-variable/cormorant-garamond';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '../styles/global.css';
+import { site, nav, demoLinks } from '../lib/site';
+import { url, hidden } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** The home page: no wordmark in the header, because the name is the first screen. */
+  home?: boolean;
+}
+
+const { title, description, home = false } = Astro.props;
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {hidden && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <title>{title ? `${title} | ${site.name}` : site.name}</title>
+    {description && <meta name="description" content={description} />}
+  </head>
+  <body class:list={{ 'is-home': home }}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- The header lies over the navy or photograph band that opens every page. -->
+    <header class="site-header">
+      <div class="shell site-header__inner">
+        {!home && <a class="wordmark" href={url('/')}>{site.name}</a>}
+        <nav aria-label="Main">
+          <ul class="site-nav">
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={url(item.href)} aria-current={path.startsWith(url(item.href)) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="site-footer__top">
+          <a class="site-footer__name" href={url('/')}>{site.name}</a>
+          <ul class="site-footer__links">
+            {nav.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}
+            <li><a href={url('/join/')}>Join</a></li>
+            <li><a href={url('/subscribe/')}>Subscribe</a></li>
+          </ul>
+        </div>
+        <p class="site-footer__line">
+          <span>{site.address.join(', ')}</span>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={site.instagram} rel="noopener">Instagram</a>
+        </p>
+        <p class="site-footer__small">
+          <span>Content on this site is for educational purposes only and is not investment advice.</span>
+          <span class="site-footer__demo">
+            Demo
+            {demoLinks.map((item) => <a href={url(item.href)}>{item.label}</a>)}
+          </span>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

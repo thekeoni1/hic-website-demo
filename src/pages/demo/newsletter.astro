@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import Band from '../../components/Band.astro';
+import DemoFlag from '../../components/DemoFlag.astro';
+import { getPosts, postAuthors, postKicker, postUrl, formatDate, firstParagraph } from '../../lib/posts';
+import { site } from '../../lib/site';
+
+const posts = (await getPosts()).slice(0, 3);
+const items = await Promise.all(posts.map(async (post) => ({ post, authors: await postAuthors(post) })));
+---
+
+<Base title="Newsletter email (demo)">
+  <Band>
+    <h1 class="band__title">Newsletter email</h1>
+    <p class="band__lead">The mailing list email as it would arrive. A person approves each send.</p>
+    <DemoFlag />
+  </Band>
+  <div class="shell section">
+    <div class="inbox">
+      <dl class="inbox__headers">
+        <div><dt>From</dt><dd>{site.name}</dd></div>
+        <div><dt>To</dt><dd>subscriber@example.com</dd></div>
+        <div><dt>Subject</dt><dd>{posts[0].data.title}</dd></div>
+      </dl>
+      <div class="email">
+        <div class="email__masthead">{site.name}</div>
+        {
+          items.map(({ post, authors }) => (
+            <div class="email__item">
+              <p class="label label--gold">{postKicker(post)}</p>
+              <h2 class="email__title">{post.data.title}</h2>
+              {post.data.subtitle && <p class="email__subtitle">{post.data.subtitle}</p>}
+              <p class="email__byline">
+                By {authors.map((author) => author.data.name).join(' and ')}, {formatDate(post.data.date)}
+              </p>
+              <p class="email__excerpt" set:html={firstParagraph(post)} />
+              <a class="email__link" href={postUrl(post)}>Read on the site</a>
+            </div>
+          ))
+        }
+        <div class="email__footer">
+          <p>Content in this email is for educational purposes only and is not investment advice.</p>
+          <p>{site.address.join(', ')}</p>
+          <p>Unsubscribe</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>

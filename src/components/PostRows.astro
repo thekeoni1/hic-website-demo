@@ -1,0 +1,49 @@
+---
+// The archive list: posts as dated rows under year headings, newest first. Date, title, authors.
+// Used on the Articles index and on profile pages (there without the author column).
+import { type Post, postAuthors, postUrl, authorUrl, formatShortDate, isoDate } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  /** The element for the year headings. */
+  heading?: 'h2' | 'h3';
+  showAuthor?: boolean;
+}
+const { posts, heading: Heading = 'h2', showAuthor = true } = Astro.props;
+const rows = await Promise.all(posts.map(async (post) => ({ post, authors: await postAuthors(post) })));
+const years = [...new Set(rows.map(({ post }) => post.data.date.getUTCFullYear()))];
+---
+
+<div class:list={['archive', { 'archive--no-author': !showAuthor }]}>
+  {
+    years.map((year) => (
+      <>
+        <Heading class="archive__year">{year}</Heading>
+        <ol class="rows">
+          {rows
+            .filter(({ post }) => post.data.date.getUTCFullYear() === year)
+            .map(({ post, authors }) => (
+              <li class="row">
+                <time class="label row__date" datetime={isoDate(post.data.date)}>
+                  {formatShortDate(post.data.date)}
+                </time>
+                <p class="row__title">
+                  <a href={postUrl(post)}>{post.data.title}</a>
+                </p>
+                {showAuthor && (
+                  <p class="label row__authors">
+                    {authors.map((author, i) => (
+                      <>
+                        {i > 0 && ', '}
+                        <a href={authorUrl(author.id)}>{author.data.name}</a>
+                      </>
+                    ))}
+                  </p>
+                )}
+              </li>
+            ))}
+        </ol>
+      </>
+    ))
+  }
+</div>

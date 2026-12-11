@@ -1,0 +1,13 @@
+---
+// A portrait frame. Without a photo it is an empty frame on purpose; set `photo` on the person to fill it.
+interface Props {
+  photo?: string;
+  name: string;
+}
+import { url } from '../lib/url';
+const { photo, name } = Astro.props;
+---
+
+<span class="portrait">
+  {photo && <img src={url(photo)} alt={`Portrait of ${name}`} loading="lazy" />}
+</span>

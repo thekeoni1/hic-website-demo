@@ -1,0 +1,57 @@
+---
+// The two mock forms from the club's previous site. Neither makes a network request.
+import { letter } from '../lib/site';
+
+interface Props {
+  kind: 'join' | 'notify';
+}
+const { kind } = Astro.props;
+const join = kind === 'join';
+---
+
+<form class="form signup" data-demo-form novalidate>
+  {
+    join && (
+      <div class="field-row field-row--two">
+        <div class="field">
+          <label for="join-first">First name</label>
+          <input id="join-first" name="first-name" type="text" autocomplete="given-name" />
+        </div>
+        <div class="field">
+          <label for="join-last">Last name</label>
+          <input id="join-last" name="last-name" type="text" autocomplete="family-name" />
+        </div>
+      </div>
+    )
+  }
+  <div class="field">
+    <label for={`${kind}-email`}>Email</label>
+    <input
+      id={`${kind}-email`}
+      name="email"
+      type="email"
+      autocomplete="email"
+      aria-describedby={join ? undefined : `${kind}-note`}
+    />
+    {!join && <p class="field__hint" id={`${kind}-note`}>{letter.note}</p>}
+  </div>
+  <div class="form__actions">
+    <button class="button" type="submit">{join ? 'Join the Club' : 'Subscribe'}</button>
+  </div>
+  <p class="demo-notice" role="status" hidden>
+    {
+      join
+        ? 'This is a demo. Nothing was sent or stored, and you have not joined.'
+        : 'This is a demo. Nothing was sent or stored, and you have not been subscribed.'
+    }
+  </p>
+</form>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-demo-form]')) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      form.querySelector<HTMLElement>('.demo-notice')!.hidden = false;
+    });
+  }
+</script>

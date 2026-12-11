@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Band from '../components/Band.astro';
+import DemoFlag from '../components/DemoFlag.astro';
+import MockForm from '../components/MockForm.astro';
+import { letter } from '../lib/site';
+import { url } from '../lib/url';
+---
+
+<Base title="Join the Club">
+  <Band>
+    <h1 class="band__title">Join the Club</h1>
+    <DemoFlag />
+  </Band>
+  <div class="shell section">
+    <MockForm kind="join" />
+    <p class="link-row">
+      <a class="text-link" href={url('/subscribe/')}>{letter.title}</a>
+    </p>
+  </div>
+</Base>

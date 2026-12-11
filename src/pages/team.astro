@@ -1,0 +1,21 @@
+---
+// The Team page is now part of About. This address is kept so old links still arrive there.
+import { url, redirectRobots } from '../lib/url';
+const target = url('/about/#team');
+// The canonical address is absolute when the site's origin is known (HIC_SITE).
+const canonical = Astro.site ? new URL(target, Astro.site).href : target;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={redirectRobots} />
+    <title>Team | Hamilton Investment Club</title>
+  </head>
+  <body>
+    <p><a href={target}>The team is on the About page.</a></p>
+  </body>
+</html>

@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import Band from '../components/Band.astro';
+import Portrait from '../components/Portrait.astro';
+import { site, mission, approach } from '../lib/site';
+import { authorUrl, getPeople } from '../lib/posts';
+import { url } from '../lib/url';
+
+// Everyone in src/content/authors/ appears here as a portrait card that links to their profile, except people
+// with `listed: false`. The Executive Board comes first, in larger cards; the Section Leaders second, in medium
+// cards with their section under the name; the other groups follow as grids of small cards.
+const people = (await getPeople()).filter((person) => person.data.listed);
+const board = people.filter((person) => person.data.group === site.board);
+const leaders = people.filter((person) => person.data.group === site.leaders);
+const sortByName = (list: typeof people) => [...list].sort((a, b) => a.data.name.localeCompare(b.data.name));
+
+// A group is one alphabetical grid. Once its people carry a `classYear`, it splits into one grid per year,
+// earliest first, with anyone who has no year in a last grid without a heading.
+const otherGroups = [...new Set(people.map((person) => person.data.group))]
+  .filter((name) => name !== site.board && name !== site.leaders)
+  .map((name) => {
+    const members = people.filter((person) => person.data.group === name);
+    const years = [...new Set(members.flatMap((person) => person.data.classYear ?? []))].sort((a, b) => a - b);
+    const sets =
+      years.length === 0
+        ? [{ label: undefined as string | undefined, members: sortByName(members) }]
+        : [
+            ...years.map((year) => ({
+              label: `Class of ${year}` as string | undefined,
+              members: sortByName(members.filter((person) => person.data.classYear === year)),
+            })),
+            { label: undefined, members: sortByName(members.filter((person) => !person.data.classYear)) },
+          ].filter((set) => set.members.length > 0);
+    return { name, sets };
+  });
+---
+
+<Base title="About">
+  <Band photo="62%">
+    <h1 class="band__title">About</h1>
+  </Band>
+  <div class="shell section about">
+    <section class="about__section" aria-labelledby="mission-heading">
+      <h2 id="mission-heading" class="heading">Our Mission</h2>
+      <div class="about__text">
+        {mission.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </section>
+    <section class="about__section" aria-labelledby="approach-heading">
+      <h2 id="approach-heading" class="heading">Our Approach</h2>
+      <div class="about__text">
+        <p>{approach}</p>
+      </div>
+    </section>
+    {
+      board.length > 0 && (
+        <section class="about__section about__section--people" id="team" aria-labelledby="board-heading">
+          <h2 id="board-heading" class="heading">
+            {site.board}
+          </h2>
+          <ul class="people people--board">
+            {board.map((person) => (
+              <li class="person">
+                <a href={authorUrl(person.id)}>
+                  <Portrait photo={person.data.photo} name={person.data.name} />
+                  <span class="person__name">{person.data.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    {
+      leaders.length > 0 && (
+        <section class="about__section about__section--people" aria-labelledby="leaders-heading">
+          <h2 id="leaders-heading" class="heading">
+            {site.leaders}
+          </h2>
+          <ul class="people people--leaders">
+            {leaders.map((person) => (
+              <li class="person">
+                <a href={authorUrl(person.id)}>
+                  <Portrait photo={person.data.photo} name={person.data.name} />
+                  <span class="person__name">{person.data.name}</span>
+                  {person.data.section && <span class="person__section">{person.data.section}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    {
+      otherGroups.map(({ name, sets }, i) => (
+        <section class="about__section about__section--people" aria-labelledby={`group-${i}`}>
+          <h2 id={`group-${i}`} class="heading">
+            {name}
+          </h2>
+          {sets.map((set) => (
+            <>
+              {set.label && <h3 class="people__year">{set.label}</h3>}
+              <ul class="people people--members">
+                {set.members.map((person) => (
+                  <li class="person">
+                    <a href={authorUrl(person.id)}>
+                      <Portrait photo={person.data.photo} name={person.data.name} />
+                      <span class="person__name">{person.data.name}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))}
+        </section>
+      ))
+    }
+    <section class="about__section" aria-labelledby="contact-heading">
+      <h2 id="contact-heading" class="heading">Contact</h2>
+      <div>
+        <address class="contact">
+          {site.address.map((line) => <span>{line}</span>)}
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={site.instagram} rel="noopener">Instagram</a>
+        </address>
+        <p class="link-row">
+          <a class="text-link" href={url('/join/')}>Join the Club</a>
+        </p>
+      </div>
+    </section>
+  </div>
+</Base>

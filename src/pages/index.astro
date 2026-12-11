@@ -1,0 +1,48 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import MockForm from '../components/MockForm.astro';
+import campus from '../assets/campus-hero.jpg';
+import { site, letter } from '../lib/site';
+import { url } from '../lib/url';
+---
+
+<Base home>
+  <section class="home-screen" aria-label={site.name}>
+    <Picture
+      pictureAttributes={{ class: 'home__photo' }}
+      src={campus}
+      formats={['avif', 'webp']}
+      widths={[640, 960, 1440, 1920, 2560]}
+      sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
+      alt="Aerial view of the campus in autumn"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="home__name">
+      <h1 class="home__wordmark">{site.name}</h1>
+      <p class="home__place">{site.place}</p>
+    </div>
+    <div class="home__foot">
+      <a class="home__cue" href="#mailing-list"><span class="visually-hidden">Scroll down</span></a>
+      <p class="home__line">
+        <span>{site.address.join(', ')}</span>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={url('/subscribe/')}>Subscribe</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- The one thing below the photograph: the sign-up panel for the mailing list (a mock). -->
+  <section class="mailing" id="mailing-list" aria-labelledby="mailing-heading">
+    <div class="letter">
+      <div>
+        <h2 id="mailing-heading" class="letter__title">{letter.title}</h2>
+        <p class="letter__text">{letter.text}</p>
+      </div>
+      <div class="letter__form">
+        <MockForm kind="notify" />
+      </div>
+    </div>
+  </section>
+</Base>

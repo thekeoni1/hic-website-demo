@@ -1,0 +1,87 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Band from '../../components/Band.astro';
+import Portrait from '../../components/Portrait.astro';
+import PostRows from '../../components/PostRows.astro';
+import { getPeople, getPosts, hasAuthor } from '../../lib/posts';
+import { url } from '../../lib/url';
+
+// One profile page for every person in src/content/authors/, whether or not they have written a post
+// and whether or not they are listed on the About page.
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return (await getPeople()).map((author) => ({
+    params: { id: author.id },
+    props: { author, posts: posts.filter((post) => hasAuthor(post, author.id)) },
+  }));
+}
+
+const { author, posts } = Astro.props;
+const { name, photo, headline, major, classYear, hometown, position, involvements, linkedin, email } = author.data;
+const { Content } = await render(author);
+
+// The fixed set of fields. One without a value keeps its label and an empty line, like the empty portrait frame.
+const fields = [
+  { label: 'Major and class year', value: [major, classYear && `Class of ${classYear}`].filter(Boolean).join(', ') },
+  { label: 'Hometown', value: hometown },
+  { label: 'Position', value: position },
+  { label: 'Campus involvements', value: involvements },
+];
+---
+
+<Base title={name}>
+  <Band>
+    <div class="profile">
+      <Portrait photo={photo} name={name} />
+      <div>
+        <h1 class="band__title profile__name">{name}</h1>
+        {headline && <p class="band__lead">{headline}</p>}
+        <dl class="profile__fields">
+          {
+            fields.map(({ label, value }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        {
+          (linkedin || email) && (
+            <p class="profile__contact">
+              {linkedin && (
+                <a class="text-link text-link--light" href={linkedin} rel="noopener">
+                  LinkedIn
+                </a>
+              )}
+              {email && (
+                <a class="text-link text-link--light" href={`mailto:${email}`}>
+                  {email}
+                </a>
+              )}
+            </p>
+          )
+        }
+        <div class="band__lead author-bio">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </Band>
+  <div class="shell section">
+    {
+      posts.length > 0 && (
+        <section aria-labelledby="articles-heading">
+          <h2 id="articles-heading" class="heading profile__articles">
+            Articles
+          </h2>
+          <PostRows posts={posts} heading="h3" showAuthor={false} />
+        </section>
+      )
+    }
+    <p class="profile__back">
+      <a class="text-link" href={url('/about/#team')}>The team</a>
+    </p>
+  </div>
+</Base>

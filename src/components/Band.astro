@@ -1,0 +1,33 @@
+---
+// The band that opens every page except the home page: deep navy, or a crop of the campus photograph
+// under the navy grade. The page title goes in the default slot.
+import { Picture } from 'astro:assets';
+import campus from '../assets/campus-hero.jpg';
+
+interface Props {
+  /** Vertical position of the photograph crop, e.g. "30%". Omit for a solid navy band. */
+  photo?: string;
+  class?: string;
+}
+const { photo, class: className } = Astro.props;
+---
+
+<header class:list={['band', { 'band--photo': photo }, className]}>
+  {
+    photo && (
+      <Picture
+        pictureAttributes={{ class: 'band__photo' }}
+        src={campus}
+        formats={['avif', 'webp']}
+        widths={[640, 960, 1440, 1920, 2560]}
+        sizes="100vw"
+        alt=""
+        loading="eager"
+        style={`object-position: 50% ${photo}`}
+      />
+    )
+  }
+  <div class="shell band__inner">
+    <slot />
+  </div>
+</header>

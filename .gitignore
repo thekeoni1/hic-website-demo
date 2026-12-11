@@ -1,0 +1,27 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# Working files: incoming source documents and screenshots
+_incoming/
+screenshots/
+
+# Kept out of the public repository. The site builds without them.
+src/pages/admin/
+src/layouts/Admin.astro
+src/pages/demo/publish.astro
+scripts/
+
+# Local and system files
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.vscode/
+.idea/
+__pycache__/
+*.pyc

@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Band from '../../components/Band.astro';
+import { url } from '../../lib/url';
+import { getPosts, postAuthors, postCover, postKicker, postFullTitle, authorUrl, formatDate, isoDate, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { title, subtitle, date, tags, pdf, disclaimer } = post.data;
+const cover = postCover(post);
+const authors = await postAuthors(post);
+const { Content } = await render(post);
+---
+
+<Base title={postFullTitle(post)} description={subtitle}>
+  <article class="post">
+    <Band class={cover ? 'post-band post-band--cover' : 'post-band'}>
+      <div class="post-head">
+        <p class="label post-head__kicker">{postKicker(post)}</p>
+        <h1 class="post-title">{title}</h1>
+        {subtitle && <p class="post-deck">{subtitle}</p>}
+        <p class="label post-meta">
+          <span>
+            By{' '}
+            {authors.map((author, i) => (
+              <>
+                {i > 0 && ' and '}
+                <a href={authorUrl(author.id)}>{author.data.name}</a>
+              </>
+            ))}
+          </span>
+          <time datetime={isoDate(date)}>{formatDate(date)}</time>
+          {
+            pdf && (
+              <a href={url(pdf)} download>
+                Download PDF
+              </a>
+            )
+          }
+        </p>
+      </div>
+      {
+        cover && (
+          <div class="post-cover">
+            <Image
+              src={cover}
+              width={880}
+              height={880}
+              fit="cover"
+              widths={[440, 880]}
+              sizes="(min-width: 60rem) 24rem, 92vw"
+              alt=""
+              loading="eager"
+            />
+          </div>
+        )
+      }
+    </Band>
+    <div class="post-body">
+      <div class="prose">
+        <Content />
+      </div>
+      {
+        tags.length > 0 && (
+          <p class="label post-topics">
+            <span>Topics</span> {tags.join(', ')}
+          </p>
+        )
+      }
+      {disclaimer && <p class="post-disclaimer">{disclaimer}</p>}
+    </div>
+  </article>
+</Base>

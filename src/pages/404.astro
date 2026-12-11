@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Band from '../components/Band.astro';
+import { url } from '../lib/url';
+---
+
+<Base title="Page not found">
+  <Band class="band--tall">
+    <h1 class="band__title">Page not found</h1>
+    <p class="band__lead">There is no page at this address.</p>
+    <p class="link-row">
+      <a class="text-link text-link--light" href={url('/articles/')}>Articles</a>
+      <a class="text-link text-link--light" href={url('/')}>Home</a>
+    </p>
+  </Band>
+</Base>
