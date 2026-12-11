@@ -4,6 +4,7 @@ import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 import '@fontsource-variable/newsreader';
 import '@fontsource-variable/newsreader/wght-italic.css';
 import '../styles/global.css';
+import Icon from '../components/Icon.astro';
 import { site, nav, disclaimer } from '../lib/site';
 import { url, hidden } from '../lib/url';
 
@@ -62,11 +63,24 @@ const path = Astro.url.pathname;
             <li><a href={url('/subscribe/')}>Subscribe</a></li>
           </ul>
         </div>
-        <p class="site-footer__line">
-          <span>{site.address.join(', ')}</span>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={site.instagram} rel="noopener">Instagram</a>
-        </p>
+        <div class="site-footer__line">
+          <p class="site-footer__contact">
+            <span>{site.address.join(', ')}</span>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+          <ul class="site-footer__social">
+            <li>
+              <a href={site.instagram} target="_blank" rel="noopener" aria-label={`${site.name} on Instagram`}>
+                <Icon name="instagram" />
+              </a>
+            </li>
+            <li>
+              <a href={site.linkedin} target="_blank" rel="noopener" aria-label={`${site.name} on LinkedIn`}>
+                <Icon name="linkedin" />
+              </a>
+            </li>
+          </ul>
+        </div>
         <p class="site-footer__small">{disclaimer}</p>
       </div>
     </footer>

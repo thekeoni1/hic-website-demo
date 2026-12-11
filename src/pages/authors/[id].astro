@@ -4,8 +4,10 @@ import Base from '../../layouts/Base.astro';
 import Band from '../../components/Band.astro';
 import Portrait from '../../components/Portrait.astro';
 import PostRows from '../../components/PostRows.astro';
+import Icon from '../../components/Icon.astro';
 import { getPeople, getPosts, hasAuthor } from '../../lib/posts';
 import { url } from '../../lib/url';
+import { linkedinFallback } from '../../lib/site';
 
 // One profile page for every person in src/content/authors/, whether or not they have written a post
 // and whether or not they are listed on the About page.
@@ -20,6 +22,8 @@ export async function getStaticPaths() {
 const { author, posts } = Astro.props;
 const { name, photo, headline, major, classYear, hometown, position, linkedin, email } = author.data;
 const { Content } = await render(author);
+// The person's own LinkedIn URL, or the site-wide stand-in while profiles have none.
+const linkedinUrl = linkedin ?? linkedinFallback;
 
 // The fixed set of fields. One without a value keeps its label and an empty line, like the empty portrait frame.
 const fields = [
@@ -47,10 +51,11 @@ const fields = [
           }
         </dl>
         {
-          (linkedin || email) && (
+          (linkedinUrl || email) && (
             <p class="profile__contact">
-              {linkedin && (
-                <a class="text-link text-link--light" href={linkedin} rel="noopener">
+              {linkedinUrl && (
+                <a class="text-link text-link--light profile__linkedin" href={linkedinUrl} target="_blank" rel="noopener">
+                  <Icon name="linkedin" />
                   LinkedIn
                 </a>
               )}

@@ -5,6 +5,7 @@ export const site = {
   email: 'Invest@hamilton.edu',
   address: ['198 College Hill Road', 'Clinton, NY 13323'],
   instagram: 'https://www.instagram.com/hamiltoncollegeinvestmentclub/',
+  linkedin: 'https://www.linkedin.com/company/hamilton-investment-club/home/',
   // The group in src/content/authors/ that is listed first, in larger cards, on the About page.
   board: 'Executive Board',
   // The group listed second, in medium cards that carry each person's `section` under the name.
@@ -20,6 +21,10 @@ export const mission = [
 
 /** The first sentence of the mission. */
 export const missionLead = mission[0].slice(0, mission[0].indexOf('. ') + 1);
+
+// Where a profile's LinkedIn link goes when the person's file has no `linkedin` URL: LinkedIn's home page,
+// a stand-in for the demo. Set it to undefined to show the link only for people with their own URL.
+export const linkedinFallback: string | undefined = 'https://www.linkedin.com/';
 
 // The team that writes the weekly briefs. Its name stands in the post header in place of the five writers,
 // whose names are on their sections; the short form is used in the archive rows.

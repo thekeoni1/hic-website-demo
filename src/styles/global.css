@@ -344,8 +344,47 @@ a.label:hover,
 }
 
 .site-footer__line {
-  margin-top: 1.5rem !important;
+  margin-top: 1.5rem;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 2.25rem;
   color: var(--on-navy);
+}
+
+.site-footer__contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 2.25rem;
+}
+
+/* Instagram and LinkedIn icons at the right of the contact line, each in a 44px tap target. Where the line
+   wraps (phones) they start a row of their own at the left. The negative margin lines the drawn icons up
+   with the text edges around them. */
+.site-footer .site-footer__social {
+  display: flex;
+  gap: 0.25rem;
+  margin: -0.55rem;
+}
+
+.site-footer__social a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.site-footer__social a:hover,
+.site-footer__social a:focus-visible {
+  color: #fff;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.site-footer__social .icon {
+  width: 1.625rem;
+  height: 1.625rem;
 }
 
 .site-footer .site-footer__small {
@@ -1219,6 +1258,18 @@ a.label:hover,
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 2rem;
+}
+
+.profile__linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.profile__linkedin .icon {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
 }
 
 .profile__articles {
