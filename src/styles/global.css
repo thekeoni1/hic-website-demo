@@ -952,7 +952,7 @@ a.label:hover,
 
 /* People: portrait frames, the Executive Board, members, profile pages */
 
-/* Empty on purpose until the person's `photo` is set. */
+/* Until the person's `photo` is set the frame holds a quiet silhouette, a step darker than the frame. */
 .portrait {
   display: block;
   aspect-ratio: 4 / 5;
@@ -965,6 +965,15 @@ a.label:hover,
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Inset by the width of the gold line, so the shoulders never paint over it. */
+.portrait__figure {
+  display: block;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  margin: 1px;
+  fill: rgb(28 49 87 / 0.09); /* --navy-soft, faint */
 }
 
 .people {
@@ -1107,6 +1116,10 @@ a.label:hover,
   width: clamp(9rem, 40vw, 12rem);
   background: rgb(255 255 255 / 0.05);
   box-shadow: inset 0 0 0 1px var(--hair-on-navy);
+}
+
+.profile .portrait__figure {
+  fill: rgb(255 255 255 / 0.07);
 }
 
 @media (min-width: 52rem) {
