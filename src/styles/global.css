@@ -1276,12 +1276,22 @@ a.label:hover,
   margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
 }
 
-.profile__back {
-  margin-top: clamp(3rem, 7vw, 4.5rem);
+/* A profile with no articles ends on its navy band. The band's navy fills out a short page (rather than
+   a strip of white above the footer), and a gold rule the width of the content, like the one under the
+   header, marks where the profile ends and the footer begins. */
+main:has(> .profile-band:last-child) {
+  background: var(--navy);
 }
 
-.profile__back:first-child {
-  margin-top: 0;
+main:has(> .profile-band:last-child) + .site-footer {
+  padding-top: 0;
+}
+
+main:has(> .profile-band:last-child) + .site-footer > .shell::before {
+  content: '';
+  display: block;
+  margin-bottom: clamp(2.5rem, 6vw, 3.75rem);
+  border-top: 1px solid var(--hair-on-navy);
 }
 
 /* Post pages: the title block in white on a navy band, then the reading column on white */

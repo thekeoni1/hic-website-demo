@@ -6,7 +6,6 @@ import Portrait from '../../components/Portrait.astro';
 import PostRows from '../../components/PostRows.astro';
 import Icon from '../../components/Icon.astro';
 import { getPeople, getPosts, hasAuthor } from '../../lib/posts';
-import { url } from '../../lib/url';
 import { linkedinFallback } from '../../lib/site';
 
 // One profile page for every person in src/content/authors/, whether or not they have written a post
@@ -34,7 +33,7 @@ const fields = [
 ---
 
 <Base title={name}>
-  <Band>
+  <Band class="profile-band">
     <div class="profile">
       <Portrait photo={photo} name={name} />
       <div>
@@ -73,19 +72,14 @@ const fields = [
       </div>
     </div>
   </Band>
-  <div class="shell section">
-    {
-      posts.length > 0 && (
-        <section aria-labelledby="articles-heading">
-          <h2 id="articles-heading" class="heading profile__articles">
-            Articles
-          </h2>
-          <PostRows posts={posts} heading="h3" showAuthor={false} />
-        </section>
-      )
-    }
-    <p class="profile__back">
-      <a class="text-link" href={url('/about/#team')}>The team</a>
-    </p>
-  </div>
+  {
+    posts.length > 0 && (
+      <section class="shell section" aria-labelledby="articles-heading">
+        <h2 id="articles-heading" class="heading profile__articles">
+          Articles
+        </h2>
+        <PostRows posts={posts} heading="h3" showAuthor={false} />
+      </section>
+    )
+  }
 </Base>
