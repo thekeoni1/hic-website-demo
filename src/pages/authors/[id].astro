@@ -18,7 +18,7 @@ export async function getStaticPaths() {
 }
 
 const { author, posts } = Astro.props;
-const { name, photo, headline, major, classYear, hometown, position, involvements, linkedin, email } = author.data;
+const { name, photo, headline, major, classYear, hometown, position, linkedin, email } = author.data;
 const { Content } = await render(author);
 
 // The fixed set of fields. One without a value keeps its label and an empty line, like the empty portrait frame.
@@ -26,7 +26,6 @@ const fields = [
   { label: 'Major and class year', value: [major, classYear && `Class of ${classYear}`].filter(Boolean).join(', ') },
   { label: 'Hometown', value: hometown },
   { label: 'Position', value: position },
-  { label: 'Campus involvements', value: involvements },
 ];
 ---
 

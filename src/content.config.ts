@@ -48,7 +48,6 @@ const authors = defineCollection({
     classYear: z.coerce.number().int().optional(), // e.g. 2027; also splits a group on About into class years
     hometown: z.string().optional(),
     position: z.string().optional(), // position in the club
-    involvements: z.string().optional(), // campus involvements, as one line
     linkedin: z.string().url().optional(),
     email: z.string().email().optional(),
   }),
