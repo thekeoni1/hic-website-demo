@@ -1,7 +1,9 @@
 ---
 // The archive list: posts as dated rows under year headings, newest first. Date, title, authors.
 // Used on the Articles index and on profile pages (there without the author column).
+// A weekly brief's row names the team rather than its five writers.
 import { type Post, postAuthors, postUrl, authorUrl, formatShortDate, isoDate } from '../lib/posts';
+import { briefTeam } from '../lib/site';
 
 interface Props {
   posts: Post[];
@@ -32,12 +34,14 @@ const years = [...new Set(rows.map(({ post }) => post.data.date.getUTCFullYear()
                 </p>
                 {showAuthor && (
                   <p class="label row__authors">
-                    {authors.map((author, i) => (
-                      <>
-                        {i > 0 && ', '}
-                        <a href={authorUrl(author.id)}>{author.data.name}</a>
-                      </>
-                    ))}
+                    {post.data.type === 'weekly-brief'
+                      ? briefTeam.short
+                      : authors.map((author, i) => (
+                          <>
+                            {i > 0 && ', '}
+                            <a href={authorUrl(author.id)}>{author.data.name}</a>
+                          </>
+                        ))}
                   </p>
                 )}
               </li>

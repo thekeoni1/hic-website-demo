@@ -1,6 +1,6 @@
 # Hamilton Investment Club website (demo)
 
-A static site built with Astro: the club's articles, monthly briefs and member profiles. This repository
+A static site built with Astro: the club's articles, weekly and monthly briefs and member profiles. This repository
 is a temporary demo. Search engines are told not to index the hosted copy, and the join and mailing list
 forms are mock-ups that send and store nothing.
 

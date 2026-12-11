@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Band from '../../components/Band.astro';
 import { getPosts, postAuthors, postCover, postKicker, postFullTitle, authorUrl, formatDate, isoDate, type Post } from '../../lib/posts';
+import { briefTeam } from '../../lib/site';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -28,15 +29,21 @@ const { Content } = await render(post);
         <h1 class="post-title">{title}</h1>
         {subtitle && <p class="post-deck">{subtitle}</p>}
         <p class="label post-meta">
-          <span>
-            By{' '}
-            {authors.map((author, i) => (
-              <>
-                {i > 0 && ' and '}
-                <a href={authorUrl(author.id)}>{author.data.name}</a>
-              </>
-            ))}
-          </span>
+          {
+            post.data.type === 'weekly-brief' ? (
+              <span>{briefTeam.name}</span>
+            ) : (
+              <span>
+                By{' '}
+                {authors.map((author, i) => (
+                  <>
+                    {i > 0 && ' and '}
+                    <a href={authorUrl(author.id)}>{author.data.name}</a>
+                  </>
+                ))}
+              </span>
+            )
+          }
           <time datetime={isoDate(date)}>{formatDate(date)}</time>
         </p>
       </div>

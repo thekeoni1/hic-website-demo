@@ -10,7 +10,8 @@ const posts = defineCollection({
     z.object({
       title: z.string(),
       subtitle: z.string().optional(),
-      type: z.enum(['feature-article', 'monthly-brief']),
+      // A weekly brief has five sections by five writers; list them in section order.
+      type: z.enum(['feature-article', 'monthly-brief', 'weekly-brief']),
       // One author id, or a list of ids for a post with several authors. Always read as a list.
       author: z.preprocess((value) => (Array.isArray(value) ? value : [value]), z.array(reference('authors')).min(1)),
       date: z.coerce.date(),

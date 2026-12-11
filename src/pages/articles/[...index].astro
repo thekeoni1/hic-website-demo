@@ -1,18 +1,14 @@
 ---
-// The Articles index and its two filtered views: /articles/, /articles/feature-articles/, /articles/monthly-briefs/.
+// The Articles index and its two filtered views: /articles/, /articles/feature-articles/, /articles/briefs/.
 import ArticlesIndex from '../../components/ArticlesIndex.astro';
-import type { PostType } from '../../lib/posts';
+import type { View } from '../../lib/posts';
 
 export function getStaticPaths() {
-  const views: { base?: string; type?: PostType }[] = [
-    {},
-    { base: 'feature-articles', type: 'feature-article' },
-    { base: 'monthly-briefs', type: 'monthly-brief' },
-  ];
-  return views.map(({ base, type }) => ({ params: { index: base }, props: { type } }));
+  const views: (View | undefined)[] = [undefined, 'feature-articles', 'briefs'];
+  return views.map((view) => ({ params: { index: view }, props: { view } }));
 }
 
-const { type } = Astro.props;
+const { view } = Astro.props;
 ---
 
-<ArticlesIndex type={type} />
+<ArticlesIndex view={view} />

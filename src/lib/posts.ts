@@ -10,7 +10,14 @@ export type PostType = Post['data']['type'];
 export const typeLabels: Record<PostType, string> = {
   'feature-article': 'Feature article',
   'monthly-brief': 'Monthly brief',
+  'weekly-brief': 'Weekly brief',
 };
+
+/** The filtered views of the Articles page, by their path under /articles/. */
+export type View = 'feature-articles' | 'briefs';
+
+/** Weekly and monthly briefs, which share the Briefs view of the Articles page. */
+export const isBrief = (post: Post) => post.data.type !== 'feature-article';
 
 /** All posts, newest first. */
 export async function getPosts(): Promise<Post[]> {
@@ -45,16 +52,20 @@ export const formatMonth = (date: Date) =>
 export const formatShortDate = (date: Date) =>
   date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 export const isoDate = (date: Date) => date.toISOString().slice(0, 10);
+/** The Monday a weekly brief is labelled with, e.g. "Dec 7, 2026". */
+export const formatWeek = (date: Date) =>
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 
-/** The label shown above a post's title. Monthly briefs share one title, so theirs carries the month. */
+/** What a brief is "of": the month for a monthly brief, "week of …" for a weekly one. */
+const briefPeriod = (post: Post) =>
+  post.data.type === 'weekly-brief' ? `week of ${formatWeek(post.data.date)}` : formatMonth(post.data.date);
+
+/** The label shown above a post's title. Briefs share one title per kind, so theirs carries the period. */
 export const postKicker = (post: Post) =>
-  post.data.type === 'monthly-brief'
-    ? `${typeLabels[post.data.type]}, ${formatMonth(post.data.date)}`
-    : typeLabels[post.data.type];
+  isBrief(post) ? `${typeLabels[post.data.type]}, ${briefPeriod(post)}` : typeLabels[post.data.type];
 
 /** The title for browser tabs and anywhere the kicker is not shown beside it. */
-export const postFullTitle = (post: Post) =>
-  post.data.type === 'monthly-brief' ? `${post.data.title}, ${formatMonth(post.data.date)}` : post.data.title;
+export const postFullTitle = (post: Post) => (isBrief(post) ? `${post.data.title}, ${briefPeriod(post)}` : post.data.title);
 
 const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -68,10 +79,14 @@ export function firstParagraph(post: Post): string {
       return html;
     }
     if (block && !/^[#<\-*>|]/.test(block) && !/^\d+\.\s/.test(block)) {
-      return escapeHtml(block)
-        .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, href) => `<a href="${url(href)}">${text}</a>`)
+      // Backslash escapes (e.g. \[ in verbatim text) are set aside first so they are shown as the plain character.
+      const kept: string[] = [];
+      const held = block.replace(/\\([!-/:-@[-`{-~])/g, (_, char: string) => `\u0000${kept.push(char) - 1}\u0000`);
+      return escapeHtml(held)
+        .replace(/\[([^\]]+)\]\(<?([^)\s>]+)>?\)/g, (_, text, href) => `<a href="${url(href)}">${text}</a>`)
         .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\*(.+?)\*/g, '<em>$1</em>');
+        .replace(/\*(.+?)\*/g, '<em>$1</em>')
+        .replace(/\u0000(\d+)\u0000/g, (_, i: string) => escapeHtml(kept[Number(i)]));
     }
   }
   return '';

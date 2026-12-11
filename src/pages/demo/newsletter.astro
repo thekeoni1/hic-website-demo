@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Band from '../../components/Band.astro';
 import { getPosts, postAuthors, postKicker, postUrl, formatDate, firstParagraph } from '../../lib/posts';
-import { site, disclaimer } from '../../lib/site';
+import { site, disclaimer, briefTeam } from '../../lib/site';
 
 const posts = (await getPosts()).slice(0, 3);
 const items = await Promise.all(posts.map(async (post) => ({ post, authors: await postAuthors(post) })));
@@ -28,7 +28,9 @@ const items = await Promise.all(posts.map(async (post) => ({ post, authors: awai
               <h2 class="email__title">{post.data.title}</h2>
               {post.data.subtitle && <p class="email__subtitle">{post.data.subtitle}</p>}
               <p class="email__byline">
-                By {authors.map((author) => author.data.name).join(' and ')}, {formatDate(post.data.date)}
+                {post.data.type === 'weekly-brief'
+                  ? `${briefTeam.name}, ${formatDate(post.data.date)}`
+                  : `By ${authors.map((author) => author.data.name).join(' and ')}, ${formatDate(post.data.date)}`}
               </p>
               <p class="email__excerpt" set:html={firstParagraph(post)} />
               <a class="email__link" href={postUrl(post)}>Read on the site</a>
