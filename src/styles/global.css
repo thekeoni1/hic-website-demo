@@ -995,7 +995,7 @@ a.label:hover,
   gap: 2.25rem clamp(1.25rem, 2.6vw, 2rem);
 }
 
-/* Members: small cards, three across on a phone and eight on a desktop */
+/* Analysts: small cards, three across on a phone and eight on a desktop */
 .people--members {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.75rem clamp(1rem, 2.2vw, 1.5rem);

@@ -1,5 +1,5 @@
 ---
 name: Delyne Tapa
-group: Members
+group: Analysts
 position: Analyst
 ---

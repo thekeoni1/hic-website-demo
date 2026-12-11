@@ -1,5 +1,5 @@
 ---
 name: Doug Cohen
-group: Members
+group: Analysts
 position: Analyst
 ---

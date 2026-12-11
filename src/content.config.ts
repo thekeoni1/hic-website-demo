@@ -34,7 +34,7 @@ const authors = defineCollection({
     photo: z.string().optional(),
     // About page: "Executive Board" is listed first in larger cards, "Section Leaders" second in medium cards;
     // every other group follows as a grid of small cards.
-    group: z.string().default('Members'),
+    group: z.string().default('Analysts'),
     // The section a Section Leader leads, e.g. "Technology". Shown as a line under the name on their About card.
     section: z.string().optional(),
     // false keeps the person off the About page. Their profile page, articles and bylines are unaffected.

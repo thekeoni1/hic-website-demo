@@ -1,5 +1,5 @@
 ---
 name: Daniel Zamudio
-group: Members
+group: Analysts
 position: Analyst
 ---
