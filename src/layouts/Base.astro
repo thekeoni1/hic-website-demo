@@ -4,7 +4,7 @@ import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 import '@fontsource-variable/newsreader';
 import '@fontsource-variable/newsreader/wght-italic.css';
 import '../styles/global.css';
-import { site, nav, demoLinks } from '../lib/site';
+import { site, nav, disclaimer } from '../lib/site';
 import { url, hidden } from '../lib/url';
 
 interface Props {
@@ -67,13 +67,7 @@ const path = Astro.url.pathname;
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <a href={site.instagram} rel="noopener">Instagram</a>
         </p>
-        <p class="site-footer__small">
-          <span>Content on this site is for educational purposes only and is not investment advice.</span>
-          <span class="site-footer__demo">
-            Demo
-            {demoLinks.map((item) => <a href={url(item.href)}>{item.label}</a>)}
-          </span>
-        </p>
+        <p class="site-footer__small">{disclaimer}</p>
       </div>
     </footer>
   </body>

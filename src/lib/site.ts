@@ -37,10 +37,5 @@ export const nav = [
   { label: 'About', href: '/about/' },
 ];
 
-// The admin mock-up is not in the public repository. Its footer link appears only when its pages are present.
-const hasAdmin = Object.keys(import.meta.glob('../pages/admin/index.astro')).length > 0;
-
-export const demoLinks = [
-  ...(hasAdmin ? [{ label: 'Publishing', href: '/admin/' }] : []),
-  { label: 'Newsletter email', href: '/demo/newsletter/' },
-];
+// The site-wide disclaimer, in the monthly outlook's wording. Used in the footer and the sample newsletter.
+export const disclaimer = 'Prepared for educational purposes. Not investment advice.';

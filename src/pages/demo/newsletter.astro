@@ -1,19 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Band from '../../components/Band.astro';
-import DemoFlag from '../../components/DemoFlag.astro';
 import { getPosts, postAuthors, postKicker, postUrl, formatDate, firstParagraph } from '../../lib/posts';
-import { site } from '../../lib/site';
+import { site, disclaimer } from '../../lib/site';
 
 const posts = (await getPosts()).slice(0, 3);
 const items = await Promise.all(posts.map(async (post) => ({ post, authors: await postAuthors(post) })));
 ---
 
-<Base title="Newsletter email (demo)">
+<Base title="Sample newsletter">
   <Band>
-    <h1 class="band__title">Newsletter email</h1>
-    <p class="band__lead">The mailing list email as it would arrive. A person approves each send.</p>
-    <DemoFlag />
+    <h1 class="band__title">Sample newsletter</h1>
   </Band>
   <div class="shell section">
     <div class="inbox">
@@ -39,7 +36,7 @@ const items = await Promise.all(posts.map(async (post) => ({ post, authors: awai
           ))
         }
         <div class="email__footer">
-          <p>Content in this email is for educational purposes only and is not investment advice.</p>
+          <p>{disclaimer}</p>
           <p>{site.address.join(', ')}</p>
           <p>Unsubscribe</p>
         </div>

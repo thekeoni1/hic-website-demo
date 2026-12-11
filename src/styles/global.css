@@ -358,12 +358,6 @@ a.label:hover,
   color: rgb(255 255 255 / 0.72);
 }
 
-.site-footer__demo {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-}
-
 /* Page bands: solid navy, or a crop of the campus photograph under the navy grade */
 
 .band {
